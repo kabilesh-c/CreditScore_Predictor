@@ -204,15 +204,17 @@
                     </div>
                 </div>
 
-                <!-- Content Grid -->
-                <div class="content-grid">
+                <!-- Score Trend Chart with Quick Actions -->
+                <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px; margin-bottom: 30px;">
                     <!-- Score Trend Chart -->
                     <div class="dashboard-card">
                         <div class="card-header">
                             <h3 class="card-title">Score Trend</h3>
                             <a href="analytics.html" class="card-action">View Details →</a>
                         </div>
-                        <canvas id="scoreTrendChart"></canvas>
+                        <div style="height: 280px; position: relative;">
+                            <canvas id="scoreTrendChart"></canvas>
+                        </div>
                     </div>
 
                     <!-- Quick Actions -->
@@ -220,44 +222,44 @@
                         <div class="card-header">
                             <h3 class="card-title">Quick Actions</h3>
                         </div>
-                        <div style="display: flex; flex-direction: column; gap: 15px;">
-                            <a href="calculate.html" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
-                                <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #0084ff, #00d4ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem;">
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <a href="calculate.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #0084ff, #00d4ff); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">
                                     <i class="fas fa-calculator"></i>
                                 </div>
-                                <div>
-                                    <h4 style="color: white; margin-bottom: 3px;">New Calculation</h4>
-                                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Check your credit score</p>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h4 style="color: white; margin-bottom: 2px; font-size: 0.95rem;">New Calculation</h4>
+                                    <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Check score</p>
                                 </div>
                             </a>
 
-                            <a href="analytics.html" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
-                                <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem;">
+                            <a href="analytics.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">
                                     <i class="fas fa-chart-pie"></i>
                                 </div>
-                                <div>
-                                    <h4 style="color: white; margin-bottom: 3px;">View Analytics</h4>
-                                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Detailed insights</p>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h4 style="color: white; margin-bottom: 2px; font-size: 0.95rem;">View Analytics</h4>
+                                    <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Detailed insights</p>
                                 </div>
                             </a>
 
-                            <a href="tips.html" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
-                                <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #10b981, #34d399); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem;">
+                            <a href="tips.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #10b981, #34d399); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">
                                     <i class="fas fa-lightbulb"></i>
                                 </div>
-                                <div>
-                                    <h4 style="color: white; margin-bottom: 3px;">Credit Tips</h4>
-                                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Improve your score</p>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h4 style="color: white; margin-bottom: 2px; font-size: 0.95rem;">Credit Tips</h4>
+                                    <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Improve score</p>
                                 </div>
                             </a>
 
-                            <a href="history.html" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
-                                <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #F59E0B, #FBBF24); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.3rem;">
+                            <a href="history.html" style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; text-decoration: none; transition: var(--transition);">
+                                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #F59E0B, #FBBF24); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; flex-shrink: 0;">
                                     <i class="fas fa-history"></i>
                                 </div>
-                                <div>
-                                    <h4 style="color: white; margin-bottom: 3px;">Score History</h4>
-                                    <p style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Track progress</p>
+                                <div style="flex: 1; min-width: 0;">
+                                    <h4 style="color: white; margin-bottom: 2px; font-size: 0.95rem;">Score History</h4>
+                                    <p style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Track progress</p>
                                 </div>
                             </a>
                         </div>

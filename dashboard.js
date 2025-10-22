@@ -276,151 +276,125 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('lastCheck').textContent = formatDate(latest.date);
         }
     }
-});
 
-// ===== CREATE SCORE TREND CHART (for dashboard) =====
-if (document.getElementById('scoreTrendChart')) {
-    const scores = getAllScores().slice(0, 10).reverse();
+    // ===== CREATE SCORE TREND CHART (for dashboard) =====
+    if (document.getElementById('scoreTrendChart')) {
+        const scores = getAllScores().slice(0, 10).reverse();
 
-    const ctx = document.getElementById('scoreTrendChart').getContext('2d');
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: scores.map((_, i) => `Check ${i + 1}`),
-            datasets: [{
-                label: 'Credit Score',
-                data: scores.map(record => record.score),
-                borderColor: '#0084ff',
-                backgroundColor: 'rgba(0, 212, 255, 0.1)',
-                tension: 0.3,
-                fill: {
-                    target: 'origin',
-                    above: 'rgba(0, 212, 255, 0.15)',
-                    below: 'rgba(0, 212, 255, 0.05)'
-                },
-                pointRadius: 8,
-                pointBackgroundColor: '#0084ff',
-                pointBorderColor: '#ffffff',
-                pointBorderWidth: 3,
-                pointHoverRadius: 10,
-                pointHoverBorderWidth: 4,
-                borderWidth: 4,
-                borderCapStyle: 'round',
-                borderJoinStyle: 'round'
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    display: false
-                },
-                tooltip: {
-                    enabled: true,
-                    backgroundColor: 'rgba(0, 0, 0, 0.9)',
-                    titleColor: '#ffffff',
-                    bodyColor: '#ffffff',
-                    cornerRadius: 8,
-                    displayColors: true,
-                    callbacks: {
-                        label: function(context) {
-                            return `Score: ${context.parsed.y}`;
-                        }
-                    }
-                }
+        const ctx = document.getElementById('scoreTrendChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: scores.map((_, i) => `Check ${i + 1}`),
+                datasets: [{
+                    label: 'Credit Score',
+                    data: scores.map(record => record.score),
+                    borderColor: '#0084ff',
+                    backgroundColor: 'rgba(0, 132, 255, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#0084ff',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 8,
+                    borderWidth: 3
+                }]
             },
-            scales: {
-                x: {
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.1)',
-                        lineWidth: 1
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
                     },
-                    ticks: {
-                        color: 'rgba(255, 255, 255, 0.7)',
-                        font: {
-                            size: 12,
-                            weight: '500'
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#ffffff',
+                        borderColor: '#0084ff',
+                        borderWidth: 1,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return `Score: ${context.parsed.y}`;
+                            }
                         }
-                    },
-                    border: {
-                        color: 'rgba(255, 255, 255, 0.2)',
-                        width: 1
                     }
                 },
-                y: {
-                    beginAtZero: false,
-                    min: 300,
-                    max: 900,
-                    grid: {
-                        color: 'rgba(255, 255, 255, 0.1)',
-                        lineWidth: 1
-                    },
-                    ticks: {
-                        color: 'rgba(255, 255, 255, 0.7)',
-                        stepSize: 100,
-                        font: {
-                            size: 12,
-                            weight: '500'
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)',
+                            drawBorder: true
                         },
-                        callback: function(value) {
-                            return value;
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            font: {
+                                size: 12
+                            }
                         }
                     },
-                    border: {
-                        color: 'rgba(255, 255, 255, 0.2)',
-                        width: 1
+                    y: {
+                        beginAtZero: false,
+                        min: 300,
+                        max: 900,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)',
+                            drawBorder: true
+                        },
+                        ticks: {
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            stepSize: 100,
+                            font: {
+                                size: 12
+                            }
+                        }
                     }
-                }
-            },
-            interaction: {
-                intersect: false,
-                mode: 'index'
-            },
-            elements: {
-                point: {
-                    hoverBorderWidth: 4
                 },
-                line: {
-                    borderCapStyle: 'round',
-                    borderJoinStyle: 'round'
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
                 }
             }
-        }
-    });
-}
-
-// ===== POPULATE RECENT ACTIVITY (for dashboard) =====
-const recentActivity = document.getElementById('recentActivity');
-if (recentActivity) {
-    const scores = getAllScores().slice(0, 5);
-
-    if (scores.length > 0) {
-        recentActivity.innerHTML = scores.map((record, index) => `
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; margin-bottom: 10px;">
-                <div style="display: flex; align-items: center; gap: 15px;">
-                    <div style="width: 50px; height: 50px; background: ${getScoreColor(record.score)}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">
-                        ${record.score}
-                    </div>
-                    <div>
-                        <h4 style="color: white; margin-bottom: 3px; font-size: 1rem;">${record.data.name}</h4>
-                        <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.8rem;">${getScoreRating(record.score)} Score</p>
-                    </div>
-                </div>
-                <div style="text-align: right;">
-                    <div style="color: white; font-weight: 600; font-size: 0.9rem;">${record.score}</div>
-                    <div style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem;">${formatDate(record.date)}</div>
-                </div>
-            </div>
-        `).join('');
-    } else {
-        recentActivity.innerHTML = `
-            <div style="text-align: center; padding: 40px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
-                <i class="fas fa-chart-line" style="font-size: 3rem; color: rgba(255, 255, 255, 0.3); margin-bottom: 15px;"></i>
-                <h4 style="color: white; margin-bottom: 10px;">No Activity Yet</h4>
-                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Start by calculating your first credit score!</p>
-                <a href="calculate.html" style="display: inline-block; padding: 10px 20px; background: linear-gradient(135deg, #0084ff, #00d4ff); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">Calculate Now</a>
-            </div>
-        `;
+        });
     }
-}
+
+    // ===== POPULATE RECENT ACTIVITY (for dashboard) =====
+    const recentActivity = document.getElementById('recentActivity');
+    if (recentActivity) {
+        const scores = getAllScores().slice(0, 5);
+
+        if (scores.length > 0) {
+            recentActivity.innerHTML = scores.map((record, index) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px; margin-bottom: 10px;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: ${getScoreColor(record.score)}; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;">
+                            ${record.score}
+                        </div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 3px; font-size: 1rem;">${record.data.name}</h4>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.8rem;">${getScoreRating(record.score)} Score</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="color: white; font-weight: 600; font-size: 0.9rem;">${record.score}</div>
+                        <div style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem;">${formatDate(record.date)}</div>
+                    </div>
+                </div>
+            `).join('');
+        } else {
+            recentActivity.innerHTML = `
+                <div style="text-align: center; padding: 40px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
+                    <i class="fas fa-chart-line" style="font-size: 3rem; color: rgba(255, 255, 255, 0.3); margin-bottom: 15px;"></i>
+                    <h4 style="color: white; margin-bottom: 10px;">No Activity Yet</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Start by calculating your first credit score!</p>
+                    <a href="calculate.html" style="display: inline-block; padding: 10px 20px; background: linear-gradient(135deg, #0084ff, #00d4ff); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">Calculate Now</a>
+                </div>
+            `;
+        }
+    }
+});

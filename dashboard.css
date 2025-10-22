@@ -563,6 +563,16 @@ body {
     padding: 3rem;
 }
 
+/* Chart Canvas Styling */
+canvas {
+    max-width: 100%;
+}
+
+#scoreTrendChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
 /* ===== STATS CARDS ===== */
 .stats-grid {
     display: grid;

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Credit Score Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>CreditScore</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-angle-left"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="calculate.html" class="menu-link">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculate Score</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="analytics.html" class="menu-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="tips.html" class="menu-link">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Credit Tips</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="history.html" class="menu-link">
+                        <i class="fas fa-history"></i>
+                        <span>Score History</span>
+                        <span class="menu-badge" id="historyCount">0</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="profile.html" class="menu-link">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link active">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="if(confirm('Are you sure you want to logout?')) { window.location.href='landing.html'; }">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Settings</h1>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Settings</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge show"></span>
+                    </button>
+
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button class="mark-all-read" onclick="markAllRead()">Mark All Read</button>
+                        </div>
+                        <div id="notificationsList">
+                            <!-- Notifications will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Appearance Settings -->
+                <div class="dashboard-card" style="margin-bottom: 30px;">
+                    <h3 class="card-title" style="margin-bottom: 30px;">Appearance</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
+                        <div>
+                            <h4 style="margin-bottom: 5px; color: white;">Dark Mode</h4>
+                            <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Toggle dark mode theme</p>
+                        </div>
+                        <label style="position: relative; width: 60px; height: 30px; cursor: pointer;">
+                            <input type="checkbox" id="darkModeCheckbox" style="opacity: 0; width: 0; height: 0;">
+                            <span style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #E2E8F0; border-radius: 30px; transition: 0.3s;"></span>
+                            <span style="position: absolute; height: 24px; width: 24px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s;"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="dashboard-card" style="margin-bottom: 30px;">
+                    <h3 class="card-title" style="margin-bottom: 30px;">Notifications</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px; color: white;">Score Alerts</h4>
+                                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Get notified when your score changes</p>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px; color: white;">Tips & Recommendations</h4>
+                                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Receive credit improvement tips</p>
+                            </div>
+                            <input type="checkbox" checked style="width: 20px; height: 20px; cursor: pointer;">
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: #0d3a4f; border: 1px solid rgba(0, 132, 255, 0.2); border-radius: 10px;">
+                            <div>
+                                <h4 style="margin-bottom: 5px; color: white;">Monthly Reports</h4>
+                                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem;">Get monthly credit score summaries</p>
+                            </div>
+                            <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="dashboard-card" style="margin-bottom: 30px;">
+                    <h3 class="card-title" style="margin-bottom: 30px;">Privacy & Data</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button onclick="exportData()" style="width: 100%; padding: 15px; background: #3B82F6; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); text-align: left;">
+                            <i class="fas fa-download"></i> Export My Data
+                        </button>
+                        <button onclick="clearHistory()" style="width: 100%; padding: 15px; background: var(--warning-orange); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); text-align: left;">
+                            <i class="fas fa-trash"></i> Clear Score History
+                        </button>
+                        <button onclick="resetSettings()" style="width: 100%; padding: 15px; background: var(--error-red); color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); text-align: left;">
+                            <i class="fas fa-redo"></i> Reset All Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- About -->
+                <div class="dashboard-card">
+                    <h3 class="card-title" style="margin-bottom: 30px;">About</h3>
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--primary-teal); margin-bottom: 15px;"></i>
+                        <h2 style="margin-bottom: 10px;">Credit Score Checker</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">Version 1.0.0</p>
+                        <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.7;">
+                            A modern credit score calculator built with HTML, CSS, and JavaScript. 
+                            All calculations are performed locally in your browser for complete privacy.
+                        </p>
+                        <div style="margin-top: 30px; display: flex; justify-content: center; gap: 15px;">
+                            <a href="#" style="color: var(--primary-indigo); text-decoration: none; font-weight: 600;">Privacy Policy</a>
+                            <span style="color: #E2E8F0;">|</span>
+                            <a href="#" style="color: var(--primary-indigo); text-decoration: none; font-weight: 600;">Terms of Service</a>
+                            <span style="color: #E2E8F0;">|</span>
+                            <a href="#" style="color: var(--primary-indigo); text-decoration: none; font-weight: 600;">Help & Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        function exportData() {
+            const history = localStorage.getItem('creditScoreHistory');
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(history || '[]');
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "credit_score_data.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            alert('Data exported successfully!');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings? This action cannot be undone.')) {
+                localStorage.removeItem('darkMode');
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

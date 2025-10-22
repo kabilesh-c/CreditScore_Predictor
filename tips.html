@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Tips - Credit Score Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>CreditScore</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-angle-left"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="calculate.html" class="menu-link">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculate Score</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="analytics.html" class="menu-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="tips.html" class="menu-link active">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Credit Tips</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="history.html" class="menu-link">
+                        <i class="fas fa-history"></i>
+                        <span>Score History</span>
+                        <span class="menu-badge" id="historyCount">0</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="profile.html" class="menu-link">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="if(confirm('Are you sure you want to logout?')) { window.location.href='landing.html'; }">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Credit Improvement Tips</h1>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Credit Tips</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search tips...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge show"></span>
+                    </button>
+
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button class="mark-all-read" onclick="markAllRead()">Mark All Read</button>
+                        </div>
+                        <div id="notificationsList">
+                            <!-- Notifications will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Tips Grid -->
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Pay On Time</h4>
+                        <p>Always pay your bills and EMIs before the due date. Payment history accounts for 35% of your credit score.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar high"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <h4>Lower Credit Utilization</h4>
+                        <p>Keep your credit card usage below 30% of your total limit. This shows lenders you're not credit-dependent.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar high"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <h4>Maintain Credit Age</h4>
+                        <p>Keep old credit accounts open. A longer credit history demonstrates financial stability.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar medium"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h4>Mix Credit Types</h4>
+                        <p>Have a healthy mix of credit cards, loans, and mortgages. Diversity shows you can manage different credit types.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar medium"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>Check Credit Reports</h4>
+                        <p>Review your credit report regularly for errors or fraudulent activities. Dispute inaccuracies immediately.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar low"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4>Limit New Applications</h4>
+                        <p>Avoid applying for multiple credit cards or loans in a short period. Each application creates a hard inquiry.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar low"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h4>Build Emergency Fund</h4>
+                        <p>Maintain 3-6 months of expenses as emergency savings to avoid relying on credit during tough times.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar medium"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h4>Monitor Credit Reports</h4>
+                        <p>Get free annual credit reports and review them for accuracy. Report errors to credit bureaus immediately.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar high"></div>
+                        </div>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h4>Pay More Than Minimum</h4>
+                        <p>Always pay more than the minimum amount due on credit cards to reduce debt faster and save on interest.</p>
+                        <div class="tip-impact">
+                            <span class="impact-label">Impact:</span>
+                            <div class="impact-bar high"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

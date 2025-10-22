@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Credit Score Checker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>CreditScore</span>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-angle-left"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="calculate.html" class="menu-link">
+                        <i class="fas fa-calculator"></i>
+                        <span>Calculate Score</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="analytics.html" class="menu-link active">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="tips.html" class="menu-link">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Credit Tips</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="history.html" class="menu-link">
+                        <i class="fas fa-history"></i>
+                        <span>Score History</span>
+                        <span class="menu-badge" id="historyCount">0</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="profile.html" class="menu-link">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="settings.html" class="menu-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Guest User</div>
+                        <div class="user-role">Free Plan</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="if(confirm('Are you sure you want to logout?')) { window.location.href='landing.html'; }">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Analytics & Insights</h1>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">Dashboard</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Analytics</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="notification-btn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge show"></span>
+                    </button>
+
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notifications</h3>
+                            <button class="mark-all-read" onclick="markAllRead()">Mark All Read</button>
+                        </div>
+                        <div id="notificationsList">
+                            <!-- Notifications will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Score Overview Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Average Score</h3>
+                            <div class="stat-value" id="avgScore">---</div>
+                            <div class="stat-change">Across all calculations</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Highest Score</h3>
+                            <div class="stat-value" id="maxScore">---</div>
+                            <div class="stat-change">Best performance</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-arrow-trend-up"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Score Change</h3>
+                            <div class="stat-value" id="scoreChange">---</div>
+                            <div class="stat-change">vs last calculation</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon info">
+                            <i class="fas fa-target"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Target Score</h3>
+                            <div class="stat-value">750+</div>
+                            <div class="stat-change">Excellent rating goal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="content-grid" style="margin-bottom: 30px;">
+                    <!-- Score History Line Chart -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Score History</h3>
+                            <select style="padding: 8px 15px; border: 2px solid #E2E8F0; border-radius: 8px; font-family: 'Poppins', sans-serif;">
+                                <option>Last 6 Months</option>
+                                <option>Last Year</option>
+                                <option>All Time</option>
+                            </select>
+                        </div>
+                        <canvas id="scoreHistoryChart"></canvas>
+                    </div>
+
+                    <!-- Score Distribution -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Score Distribution</h3>
+                        </div>
+                        <canvas id="scoreDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Factor Analysis -->
+                <div class="dashboard-card" style="margin-bottom: 30px;">
+                    <div class="card-header">
+                        <h3 class="card-title">Credit Factors Impact Analysis</h3>
+                        <p style="color: #64748B; font-size: 0.9rem;">How different factors affect your credit score</p>
+                    </div>
+                    <canvas id="factorImpactChart"></canvas>
+                </div>
+
+                <!-- Detailed Insights -->
+                <div class="content-grid">
+                    <!-- Financial Health Score -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Financial Health Indicators</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-weight: 600; color: var(--text-dark);">Payment History</span>
+                                    <span style="font-weight: 600; color: var(--primary-indigo);" id="paymentScore">---</span>
+                                </div>
+                                <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 5px; overflow: hidden;">
+                                    <div id="paymentBar" style="height: 100%; background: linear-gradient(90deg, var(--primary-teal), var(--primary-indigo)); width: 0%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-weight: 600; color: var(--text-dark);">Credit Utilization</span>
+                                    <span style="font-weight: 600; color: var(--primary-indigo);" id="utilizationScore">---</span>
+                                </div>
+                                <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 5px; overflow: hidden;">
+                                    <div id="utilizationBar" style="height: 100%; background: linear-gradient(90deg, #3B82F6, #8B5CF6); width: 0%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-weight: 600; color: var(--text-dark);">Income Stability</span>
+                                    <span style="font-weight: 600; color: var(--primary-indigo);" id="incomeScore">---</span>
+                                </div>
+                                <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 5px; overflow: hidden;">
+                                    <div id="incomeBar" style="height: 100%; background: linear-gradient(90deg, #10B981, #34D399); width: 0%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span style="font-weight: 600; color: var(--text-dark);">Debt Management</span>
+                                    <span style="font-weight: 600; color: var(--primary-indigo);" id="debtScore">---</span>
+                                </div>
+                                <div style="width: 100%; height: 10px; background: #E2E8F0; border-radius: 5px; overflow: hidden;">
+                                    <div id="debtBar" style="height: 100%; background: linear-gradient(90deg, #F59E0B, #FBBF24); width: 0%; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Top Recommendations</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 15px;" id="topRecommendations">
+                            <div style="padding: 15px; background: #F0F9FF; border-radius: 10px; border-left: 4px solid var(--primary-indigo);">
+                                <h4 style="margin-bottom: 5px; color: var(--text-dark);">
+                                    <i class="fas fa-info-circle" style="color: var(--primary-indigo);"></i>
+                                    Calculate Your Score
+                                </h4>
+                                <p style="font-size: 0.9rem; color: #64748B;">
+                                    Start by calculating your credit score to get personalized insights.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projection Chart -->
+                <div class="dashboard-card" style="margin-top: 30px;">
+                    <div class="card-header">
+                        <h3 class="card-title">6-Month Score Projection</h3>
+                        <p style="color: #64748B; font-size: 0.9rem;">Potential score improvement with recommended actions</p>
+                    </div>
+                    <canvas id="projectionChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>
